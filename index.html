@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#172c32" />
+    <title>张家界 · 武陵源 ｜ 中国山岳三维志</title>
+    <meta
+      name="description"
+      content="沿金鞭溪走进武陵源，乘百龙天梯登上袁家界，探访乾坤柱与天下第一桥。支持三维漫游、徒步和昼夜切换。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23aa462f'/%3E%3Cpath d='M8 13V31H32V13M20 6V31' stroke='%23fef6d9' stroke-width='3' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body data-site="zhangjiajie">
+    <main id="scene" aria-label="张家界三维游览"></main>
+    <div id="ui">
+      <header>
+        <div id="brand">
+          <svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="1" y="1" width="38" height="38" rx="4" fill="#ad422b" />
+            <path
+              d="M8 13V31H32V13M20 6V31M12 20L16 15M24 13L28 18"
+              stroke="#f6ead6"
+              stroke-width="2.4"
+              fill="none"
+            />
+          </svg>
+          <div>
+            <h1>张家界</h1>
+            <div id="english">ZHANGJIAJIE</div>
+          </div>
+        </div>
+        <div id="tools">
+          <button id="light" title="光照、云量与积雪" aria-label="光照与天气" aria-expanded="false">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4.3" />
+              <path
+                d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3L20 4"
+              /></svg
+            ><span id="phase">晴昼</span>
+          </button>
+          <button id="about" aria-label="游览说明" title="游览说明及模型下载">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M12 11v6m0-10v.2" />
+            </svg>
+          </button>
+          <button id="clean" aria-label="隐藏界面" title="隐藏界面 H">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 8V3h5m10 0h5v5m0 8v5h-5M7 21H2v-5" />
+              <path d="m6 15 5-6 4 5 2-2 2 3" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <section id="weather" class="panel" hidden>
+        <div class="modes">
+          <button data-mode="sunrise">日出</button
+          ><button data-mode="day" class="active">晴昼</button
+          ><button data-mode="sunset">晚霞</button><button data-mode="night">月夜</button>
+        </div>
+        <label for="clouds"
+          >云量 <input id="clouds" type="range" min="0" max="100" value="59" /><output id="amount"
+            >59%</output
+          ></label
+        >
+        <label>山地积雪<input id="snow" type="checkbox" /></label>
+        <label>高清画质<input id="quality" type="checkbox" /></label>
+        <label>云层与溪水<input id="animate" type="checkbox" checked /></label>
+      </section>
+      <div id="dock">
+        <div id="feature">
+          <div id="caption">
+            <div class="overline">
+              <span id="num">01</span> <i></i> 湖南 · 武陵源 <span id="alt"></span>
+            </div>
+            <h2 id="stop"></h2>
+            <p id="description"></p>
+          </div>
+          <div id="actions">
+            <button id="ride" class="round" aria-label="乘坐百龙天梯">
+              <svg viewBox="0 0 24 24"><path d="M4 22V7H20V22Z M12 7V22 M8 4L12 1L16 4" /></svg
+              ><span>乘梯</span>
+            </button>
+            <button id="tour" class="round">
+              <svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" /></svg><span>巡游</span>
+            </button>
+            <button id="walk" class="round">
+              <svg viewBox="0 0 24 24">
+                <circle cx="14" cy="4" r="1.8" />
+                <path d="m7 21 4-7 1-7-5 3-1 3m6-6 3 5 4 1m-8 1 4 2 1 5" /></svg
+              ><span>徒步</span>
+            </button>
+          </div>
+        </div>
+        <div id="strip">
+          <button id="prev" aria-label="上一个景点">‹</button>
+          <nav id="stops" aria-label="选择观景点"></nav>
+          <button id="next" aria-label="下一个景点">›</button>
+        </div>
+      </div>
+      <section id="hike" hidden>
+        <button id="down" aria-label="后退">↓</button>
+        <div>
+          <div id="metres"></div>
+          <progress value="0" max="1"></progress><small>长按箭头前进或后退 · 拖动环顾</small>
+        </div>
+        <button id="up" aria-label="前进">↑</button><button id="leave">退出徒步</button>
+      </section>
+    </div>
+    <button id="restore" hidden>显示界面</button>
+    <dialog id="guide">
+      <button id="close" aria-label="关闭">×</button>
+      <div class="overline">山岳三维志 · ZHANGJIAJIE</div>
+      <h2>游览张家界</h2>
+      <p>
+        点击底栏取景。拖动旋转，滚轮或双指缩放。按 ← → 切换机位，H
+        收起界面。点击「巡游」自动依次游览，拖动画面可中断。
+      </p>
+      <p>
+        从金鞭溪出发，或选取当前景点附近的线路。「乘梯」从百龙天梯下站自动出发，进入井道后可拖动环顾。按
+        W / S 或屏幕箭头前进后退，A / D 横移，拖动环顾。Shift 加速，Esc
+        退出。可选站、拖动高程图或自动前行。展开「路线图」看当前位置，复制地址可从附近继续走。扬声器控制环境音，默认关闭。
+      </p>
+      <p>
+        本场景由 AI 辅助编程与建模，以 Copernicus GLO-30
+        地表数据为基础。近景采用艺术化重建，海拔为场景估算值，仅供游览，不能用于导航、测绘或边界认定。
+      </p>
+      <p>
+        <a
+          href="https://github.com/ironadd/zhangjiajie-3d/releases/latest/download/zhangjiajie-3d-models.zip"
+          target="_blank"
+          rel="noopener"
+          >下载 Blender 和 GLB 模型 ↗</a
+        >　<a href="https://github.com/ironadd/zhangjiajie-3d" target="_blank" rel="noopener"
+          >源代码 ↗</a
+        >
+      </p>
+      <small
+        >© ironadd · <a href="./LICENSE.txt">MIT</a>　<a href="./THREE-LICENSE.txt">Three.js</a>　<a
+          href="./DATA.txt"
+          >地形来源与许可</a
+        ></small
+      >
+    </dialog>
+    <section id="loading">
+      <div>
+        <div class="overline">中国山岳三维志</div>
+        <h2>张家界</h2>
+        <div id="line"></div>
+        <p id="status">正在读取山体高程…</p>
+        <button id="retry" hidden>重新加载</button>
+      </div>
+    </section>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

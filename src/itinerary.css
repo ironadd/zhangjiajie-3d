@@ -1,0 +1,110 @@
+#journey .locator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  border-top: 1px solid #ffffff32;
+  padding-top: 8px;
+}
+#journey .locator button {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fbdfb4;
+  height: 28px;
+  width: 28px;
+  padding: 0;
+  font:
+    22px/1 Arial,
+    sans-serif;
+}
+#journey .locator button:disabled {
+  opacity: 0.33;
+  cursor: default;
+}
+#journey .locator .plan-toggle {
+  border-radius: 16px;
+  width: 60px;
+  font: 12px/1.4 system-ui;
+}
+#journey .locator .plan-toggle[aria-expanded='true'] {
+  background: #e8d2ae;
+  color: #14323d;
+}
+#journey .locator select {
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+  background: transparent;
+  color: #fff9ec;
+  border: 0;
+  pointer-events: auto;
+  font: 12px/1.5 system-ui;
+  text-overflow: ellipsis;
+}
+#journey .locator option {
+  background: #f6f4ed;
+  color: #122231;
+}
+#journey .trail-map {
+  padding-bottom: 7px;
+  border-bottom: 1px solid #ffffff29;
+  margin-bottom: 9px;
+}
+#journey .trail-map svg {
+  width: 100%;
+  height: min(16vh, 129px);
+  background: #0c1a2194;
+  border-radius: 8px;
+}
+.route-data {
+  font: 12px/1.7 system-ui;
+  letter-spacing: 0.04em;
+  color: #f5e5c9;
+  margin-top: 3px;
+}
+#journey .route-bar select {
+  flex: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+#tools button#wind[aria-pressed='true'] {
+  background: #f2dcb8;
+  color: #172834;
+}
+#tools button#wind svg {
+  height: 19px;
+  width: 19px;
+}
+@media (max-height: 540px) and (min-width: 590px) {
+  #journey .trail-map {
+    position: absolute;
+    left: calc(100% + 10px);
+    width: 230px;
+    bottom: 0;
+    margin: 0;
+    padding: 8px;
+    background: #122531d9;
+    border-radius: 14px;
+  }
+  #journey .trail-map svg {
+    height: 91px;
+  }
+  #journey .locator {
+    padding-top: 4px;
+    margin-top: 3px;
+  }
+}
+@media (max-width: 410px) {
+  #tools button#wind {
+    min-width: 32px;
+    width: 32px;
+    height: 32px;
+  }
+  #tools {
+    gap: 4px;
+  }
+  #brand h1 {
+    font-size: 22px;
+  }
+}

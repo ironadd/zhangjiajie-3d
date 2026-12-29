@@ -1,0 +1,21 @@
+{
+  "name": "zhangjiajie-3d",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "test": "node --test",
+    "build": "npm test && vite build",
+    "preview": "vite preview",
+    "export": "node tools/export.mjs"
+  },
+  "dependencies": {
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "vite": "6.4.1"
+  }
+}

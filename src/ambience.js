@@ -120,7 +120,7 @@ export function ambience() {
       const delta = Math.abs(d - previous);
       if (delta >= 0.77) {
         previous = d;
-        if (delta < 2.2 && !/天梯|出井/.test(where)) step();
+        if (delta < 2.2 && !/百龙天梯|出井/.test(where)) step();
       }
     },
   };

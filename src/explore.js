@@ -1,4 +1,4 @@
-import { sideStep, distanceAlong } from './itinerary.js';
+import { sideStep, distanceAlong, waypoints } from './itinerary.js';
 import { trailGuide } from './route-guide.js';
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -180,7 +180,13 @@ export function explore({ site, height, camera, renderer, invalidate }) {
     yaw = pitch = 0;
     going = false;
     nav = navigation({ ...site, walk: trails[n].walk, height });
-    distance = initial >= Math.round(nav.length) ? nav.length : Math.max(0, initial);
+    // Links use whole metres. Restore the exact station before updating
+    // the map, even if its displayed distance rounded down.
+    const station = initial > 0 && waypoints(trails[n]).find(
+      (point) => Math.round(point.t * nav.length) === initial,
+    );
+    distance = station ? station.t * nav.length : Math.min(nav.length, Math.max(0, initial));
+    if (initial >= Math.round(nav.length)) distance = nav.length;
     guide.set(n, nav);
     hike();
     invalidate();

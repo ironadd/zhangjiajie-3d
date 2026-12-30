@@ -1,8 +1,11 @@
-# 张家界 · 武陵源
+# 张家界 · 武陵源 ｜ Zhangjiajie
 
-[进入三维游览](https://ironadd.github.io/zhangjiajie-3d/)　[下载 Blender 与 GLB 模型](https://github.com/ironadd/zhangjiajie-3d/releases/latest/download/zhangjiajie-3d-models.zip)
+**[在线游览 · Live tour ↗](https://ironadd.github.io/zhangjiajie-3d/)**　·　[模型下载 · Blender + GLB](https://github.com/ironadd/zhangjiajie-3d/releases/latest/download/zhangjiajie-3d-models.zip)　·　[山河入境 · Explore China in 3D](https://ironadd.github.io/)
 
-![乾坤柱与袁家界峰林，使用本项目的 Blender 场景渲染](docs/preview.jpg)
+沿金鞭溪进入武陵源峰林，乘百龙天梯到袁家界看乾坤柱。<br>
+[Ride the Bailong Elevator](https://ironadd.github.io/zhangjiajie-3d/#lift/walk/4/56) from the lower station to Yuanjiajie, then follow the cliff path to the natural bridge. Compare the sandstone pillars from stream level and from above.
+
+[![乾坤柱与袁家界峰林，使用本项目的 Blender 场景渲染](docs/preview.jpg)](https://ironadd.github.io/zhangjiajie-3d/)
 
 从金鞭溪的卵石滩出发，穿过百龙天梯的井道，沿峰顶长廊抵达天下第一桥。21 个机位可以切换到溪边、桥下或柱顶。从 [乾坤柱观景台](https://ironadd.github.io/zhangjiajie-3d/#pillar) 看柱身收窄的地方，再到 [石上青松](https://ironadd.github.io/zhangjiajie-3d/#summit) 俯看松枝和岩层。
 
@@ -74,3 +77,21 @@ python tools/stone.py
 produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
 The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
+
+## 下一站 · Where to next?
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="https://ironadd.github.io/tianmenshan-3d/"><img width="235" src="https://raw.githubusercontent.com/ironadd/ironadd.github.io/main/assets/tianmenshan.webp" alt="天门山 · Tianmen Mountain"><br><strong>天门山</strong><br><sub>Tianmen Mountain</sub></a><br><a href="https://github.com/ironadd/tianmenshan-3d">源码 · Code</a></td>
+<td align="center" width="33%"><a href="https://ironadd.github.io/fanjingshan-3d/"><img width="235" src="https://raw.githubusercontent.com/ironadd/ironadd.github.io/main/assets/fanjingshan.webp" alt="梵净山 · Mount Fanjing"><br><strong>梵净山</strong><br><sub>Mount Fanjing</sub></a><br><a href="https://github.com/ironadd/fanjingshan-3d">源码 · Code</a></td>
+<td align="center" width="33%"><a href="https://ironadd.github.io/sanqingshan-3d/"><img width="235" src="https://raw.githubusercontent.com/ironadd/ironadd.github.io/main/assets/sanqingshan.webp" alt="三清山 · Mount Sanqing"><br><strong>三清山</strong><br><sub>Mount Sanqing</sub></a><br><a href="https://github.com/ironadd/sanqingshan-3d">源码 · Code</a></td>
+</tr>
+</table>
+
+**[山河入境 · 数字中国 3D 山河](https://ironadd.github.io/)**　·　[查找游线 · Find a route](https://ironadd.github.io/#routes)　·　[系列索引 · All 35 projects](https://github.com/ironadd/ironadd.github.io)
+
+---
+
+**[访问统计说明 · Privacy](https://ironadd.github.io/privacy.html)**　官方演示页只按日期和项目汇总浏览次数，不设置统计 Cookie。自行部署的副本不会上报。
+
+The official demo counts page views by day and project. No analytics cookies. Self-hosted copies do not report.
